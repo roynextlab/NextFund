@@ -1,5 +1,9 @@
 # NextFund · 量化研究与决策复核
 
+**[打开交互式研究看板 →](https://roynextlab.github.io/NextFund/)**　[Live demo](https://roynextlab.github.io/NextFund/) · 浏览器直接体验，无需安装或登录。
+
+从第 21 期开始，把成交成本从 5 bp 切到 0 bp。两组持仓相同，为什么原本相差 3.3333 bp？切到「模型与策略」查看上一期，再到「Agent 复核」查看模型未获替换的原因。
+
 **模型分数提高了，组合为什么还要保留旧版本？** 用两条可复现的实验，从信息何时可见，一直追到策略负责人为什么拒绝切换模型。
 
 An offline research lab for point-in-time data, factor attribution, expanding-window regression and portfolio review. Python 3.9+, standard library only. All observations are synthetic.
@@ -79,3 +83,9 @@ flowchart LR
 - [回归测试](test_replay.py) 展示哪些异常会让比较失效。
 
 想改实验？先把候选权重从 0.4 改成 0.2，保持收益公式不变。找到第一次持仓分歧，观察排序、交易金额和成本临界点是否一起变化。
+
+## 看板如何复现
+
+`python3 -B build_dashboard.py` 从公开实验生成四档成本的静态数据。用 `python3 -B -m http.server --bind 127.0.0.1 --directory dashboard` 在本机预览。运行 `python3 -B -m unittest` 可核对页面数据与 Python 计算结果。
+
+页面仅加载同目录的 HTML、CSS、脚本和合成数据。图表、排序和期次筛选在浏览器内完成。Agent 面板展示规则复核，不调用外部模型。部署分支 gh-pages 只包含 dashboard 目录中的四个文件。
