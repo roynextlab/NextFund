@@ -6,6 +6,7 @@ from lab.data import ASSETS, facts, outcomes
 from lab.factors import features, GROUP
 from lab.industry import industry_signal
 from lab.model import score
+from lab.diagnostics import research
 
 
 def build():
@@ -22,7 +23,7 @@ def build():
             dict(id=a, group=GROUP[a], exposure=chain[a],
                  factors=inputs.get(a), prediction=scores.get(a), realized=realized[a])
             for a in ASSETS]
-    return {"runs": runs, "periods": periods}
+    return {"runs": runs, "periods": periods, "research": research()}
 
 
 def render():

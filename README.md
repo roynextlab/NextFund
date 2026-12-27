@@ -1,12 +1,25 @@
 # NextFund · 量化研究与决策复核
 
-**[打开交互式研究看板 →](https://roynextlab.github.io/NextFund/)**　[Live demo](https://roynextlab.github.io/NextFund/) · 浏览器直接体验，无需安装或登录。
+**[打开交互式研究看板 →](https://roynextlab.github.io/NextFund/)**　[English demo](https://roynextlab.github.io/NextFund/?lang=en) · 浏览器直接体验，无需安装或登录。
 
-从第 21 期开始，把成交成本从 5 bp 切到 0 bp。两组持仓相同，为什么原本相差 3.3333 bp？切到「模型与策略」查看上一期，再到「Agent 复核」查看模型未获替换的原因。
+从第 21 期开始，把成交成本从 5 bp 切到 0 bp。两组持仓相同，为什么原本相差 3.3333 bp？切到「模型实验」查看上一期，再到「Agent 协作」查看模型未获替换的原因。
 
 **模型分数提高了，组合为什么还要保留旧版本？** 用两条可复现的实验，从信息何时可见，一直追到策略负责人为什么拒绝切换模型。
 
 An offline research lab for point-in-time data, factor attribution, expanding-window regression and portfolio review. Python 3.9+, standard library only. All observations are synthetic.
+
+## 看板导览 · Lab tour
+
+| 页面 | 可以尝试的操作 |
+| --- | --- |
+| 产业研究 · Industries | 选择 T20 和 T21，检查客户 Q 的关系到期。调整客户 P 的订单冲击，观察四家供应商的暴露。情景不会参与模型训练。 |
+| 因子中心 · Factors | 选择产业暴露，切换 5、10、20 期。无差异截面的 IC 不可定义，观察分母变化。对照三分组收益与相关矩阵。 |
+| 模型实验 · Models | 点击模型名，比较基线、扩展窗口岭回归、六期滚动岭回归和等权组合。查看归一化的平均绝对特征贡献。 |
+| Agent 协作 · Agents | 点选五个角色的节点，查看规则证据、任务交接及决策记录。只审核原实验的扩展窗口模型。 |
+
+The interface supports English and Chinese. The factor and model windows end at T27. Session controls change the cross section and position details. Scenarios are local to the supply diagram. The agent workflow replays deterministic decisions with no external service.
+
+[诊断计算](lab/diagnostics.py) 使用四个因子和四种模型。后两个收益类因子只供诊断，均使用 T−2 或更早的已确认结果。四种模型仅比较原始两列输入。所有实验共享模拟标签，不构成独立验证。
 
 ## 研究地图
 
