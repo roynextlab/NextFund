@@ -23,3 +23,10 @@
 !/lab/strategy.py
 !/lab/review.py
 !/lab/report.py
+!/build_dashboard.py
+!/test_dashboard.py
+!/dashboard/
+!/dashboard/index.html
+!/dashboard/data.js
+!/dashboard/style.css
+!/dashboard/app.js

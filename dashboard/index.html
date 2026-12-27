@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>NextFund · 量化研究看板</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap top"><a class="brand" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#135c4c"/><path d="M8 25V12l10 12V11l10 12V10" stroke="#fff9ec" stroke-width="3" stroke-linejoin="round" fill="none"/></svg>NextFund</a>
+<nav aria-label="研究视图">
+<button data-view="overview">研究概览</button><button data-view="assets">因子与行业</button><button data-view="model">模型与策略</button><button data-view="review">Agent 复核</button>
+</nav><a class="github" href="https://github.com/roynextlab/NextFund">GitHub ↗</a></div></header>
+<main class="wrap">
+<section class="head"><div><div class="kicker">RESEARCH LAB <span> / </span> 02　<b>模拟数据</b></div>
+<h1 id="title">研究概览</h1><p id="intro"></p></div>
+<div class="control"><small>每单位成交成本 · bp</small><div class="seg" id="cost" role="group" aria-label="交易成本，单位基点"></div></div></section>
+<div id="content"></div>
+<noscript>请开启 JavaScript 查看离线生成的研究数据。</noscript>
+<footer>NextFund　/　Roy’s Lab <span>全部为合成数据，无真实交易或投资建议。1 bp = 0.01%。</span><a href="https://github.com/roynextlab/NextFund/blob/main/REPORT.md">复现实验 ↗</a></footer>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</html>
