@@ -1,10 +1,42 @@
-# NextFund · 量化研究回放
+# NextFund · 量化研究与决策复核
 
-**一个排序更准的模型，为什么反而少赚了？** 这个最小实验用四个虚构资产、八个决策时点，拆开数据版本、打分、持仓和交易成本。每个数字都可以在本地复算。
+**模型分数提高了，组合为什么还要保留旧版本？** 用两条可复现的实验，从信息何时可见，一直追到策略负责人为什么拒绝切换模型。
 
-An offline research lab for point-in-time data, factor ranking and turnover costs. Python 3.9+ with the standard library. All observations are synthetic.
+An offline research lab for point-in-time data, factor attribution, expanding-window regression and portfolio review. Python 3.9+, standard library only. All observations are synthetic.
 
-## 三条命令复现
+## 研究地图
+
+| 研究问题 | 设计笔记 | 代码 |
+| --- | --- | --- |
+| 财报修订能否回填历史？ | [01 数据版本与时点](docs/data.md) | [快照](lab/data.py) |
+| 因子没有波动和没有数据有什么区别？ | [02 因子研究与样本覆盖](docs/factors.md) | [截面处理](lab/factors.py) |
+| 哪一期的标签已经成熟？ | [03 模型训练与滚动验证](docs/model.md) | [岭回归](lab/model.py) |
+| 同一组持仓为什么净收益不同？ | [04 策略与成本归因](docs/strategy.md) | [组合账本](lab/strategy.py) |
+| 如何把客户订单映射到供应商？ | [05 行业与产业链证据](docs/industry.md) | [关系传播](lab/industry.py) |
+| 模型通过而策略拒绝，谁来复核？ | [06 多 Agent 分工与验收](docs/agents.md) | [规则协调](lab/review.py) |
+
+## 实验 02 · 一次没有通过的模型评审
+
+[阅读完整实验报告](REPORT.md) · [查看回放入口](lab/__main__.py) · [阅读总体设计](DESIGN.md)
+
+12 个虚构资产划为 3 个行业。每期只用已确认标签训练候选模型，与质量分基线在同一组资产上比较。20 个验证期中，候选平均 Rank IC 从基线的 0.1357 提高到 0.1474，但每单位成交成本 5 bp 时，每期净收益反而低了 0.1979 bp。
+
+第 21 期尤其值得看。两个组合持仓完全相同，候选却多出 3.3333 bp。打开[逐期账本](REPORT.md)对照第 20 期，就能找到原因。
+
+```sh
+python3 -B -m lab
+python3 -B -m lab --cost 5 --details
+python3 -B -m lab.report
+python3 -B -m unittest -v
+```
+
+依次输出复核摘要、逐期 JSON、可复算的 Markdown 报告和测试结果。五个角色由确定性规则实现，无需 API、行情服务或账户。所有阈值和数据均为教学示例。两个实验独立生成数据，不能跨实验比较收益。
+
+## 从更小的例子开始
+
+实验 01 使用四个虚构资产和八个决策期，适合先理解成交成本。
+
+### 三条命令复现
 
 ```sh
 python3 replay.py
